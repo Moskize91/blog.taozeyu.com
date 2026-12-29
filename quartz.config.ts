@@ -15,7 +15,7 @@ const config: QuartzConfig = {
     enablePopovers: true,
     analytics: null,
     locale: "zh-CN",
-    baseUrl: "blog.taozeyu.com",
+    baseUrl: process.env.BLOG_BASE_URL?.replace(/^https?:\/\/|\/+$/g, "") || "blog.taozeyu.com",
     ignorePatterns: [".state.json", ".gitkeep", ".obsidian"],
     defaultDateType: "published",
     theme: {
