@@ -1,3 +1,4 @@
+import { WatchLinks } from "./Creator"
 import { FullSlug, isFolderPath, resolveRelative } from "../util/path"
 import { QuartzPluginData } from "../plugins/vfile"
 import { Date, getDate } from "./Date"
@@ -83,6 +84,7 @@ export const PageList: QuartzComponent = ({ cfg, fileData, allFiles, limit, sort
                   </a>
                 </h3>
               </div>
+              <WatchLinks works={page.works} icons />
               <ul class="tags">
                 {tags.map((tag) => (
                   <li>

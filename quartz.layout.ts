@@ -1,4 +1,4 @@
-import { Profile, RelatedWorks } from "./quartz/components/Creator"
+import { Profile, Watch, WatchMenu } from "./quartz/components/Creator"
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 import {
@@ -11,8 +11,8 @@ import {
 
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [BlogNavigation, Component.Search(), Component.Darkmode()],
-  afterBody: [RelatedWorks, BlogIndex, SeriesNavigation],
+  header: [BlogNavigation, WatchMenu, Component.Search(), Component.Darkmode()],
+  afterBody: [BlogIndex, SeriesNavigation],
   footer: SiteFooter,
 }
 
@@ -31,9 +31,15 @@ export const defaultContentPageLayout: PageLayout = {
       condition: ({ fileData }) =>
         Boolean(fileData.slug?.startsWith("posts/") && fileData.slug !== "posts/index"),
     }),
+    Watch,
   ],
   left: [],
-  right: [Component.DesktopOnly(Component.TableOfContents()), SeriesSidebar, Component.Backlinks()],
+  right: [
+    Watch,
+    Component.DesktopOnly(Component.TableOfContents()),
+    SeriesSidebar,
+    Component.Backlinks(),
+  ],
 }
 
 export const defaultListPageLayout: PageLayout = {
