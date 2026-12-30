@@ -134,25 +134,50 @@ export const SeriesSidebar: QuartzComponent = ({ allFiles, fileData }) => {
   return (
     <>
       {readingLists(allFiles).map(({ series, members }) => {
-        if (series.slug !== current && !members.some((f) => f.slug === current)) return null
+        const index = members.findIndex((f) => f.slug === current)
+        if (index < 0) return null
+        const start = Math.max(0, Math.min(index - 2, members.length - 5))
+        const href = resolveRelative(current, series.slug!)
         return (
-          <nav class="reading-list" aria-label="系列目录">
-            <a class="internal" href={resolveRelative(current, series.slug!)}>
-              {series.frontmatter?.title}
+          <nav class="reading-list" aria-label={series.frontmatter?.title}>
+            <a class="series-heading" href={href}>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+                stroke-linecap="round"
+                aria-hidden="true"
+              >
+                <path d="M12 3 2 8l10 5 10-5zM2 12l10 5 10-5M2 16l10 5 10-5" />
+              </svg>
+              <strong>{series.frontmatter?.title}</strong>
+              <small>
+                {index + 1} / {members.length}
+              </small>
             </a>
-            <ol>
-              {members.map((f) => (
+            <ol start={start + 1}>
+              {members.slice(start, start + 5).map((f, i) => (
                 <li>
                   <a
-                    class="internal"
+                    title={f.frontmatter?.title}
                     aria-current={f.slug === current ? "page" : undefined}
                     href={resolveRelative(current, f.slug!)}
                   >
-                    {f.frontmatter?.title}
+                    <span aria-hidden="true">{String(start + i + 1).padStart(2, "0")}</span>
+                    <span>{f.frontmatter?.title}</span>
                   </a>
                 </li>
               ))}
             </ol>
+            {members.length > 5 && (
+              <a class="series-all" href={href}>
+                查看全部 {members.length} 篇 →
+              </a>
+            )}
           </nav>
         )
       })}

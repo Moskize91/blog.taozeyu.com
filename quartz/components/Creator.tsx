@@ -68,29 +68,82 @@ export const Profile: QuartzComponent = ({ fileData }) => {
   )
 }
 
-export const RelatedWorks: QuartzComponent = ({ fileData }) => {
-  if (!fileData.works?.length) return null
+type Works = NonNullable<import("../plugins/vfile").QuartzPluginData["works"]>
+
+function Play() {
   return (
-    <section class="related-works">
-      <h2>相关作品</h2>
-      <div>
-        {fileData.works.map(({ url, title }) => {
-          const site = platform(url)
-          const name = site?.name ?? new URL(url).hostname
-          return (
-            <a href={url} target="_blank" rel="noopener noreferrer">
-              <span class="work-logo" data-platform={name}>
-                <Logo url={url} />
-              </span>
-              <span>
-                {title || "在" + name + (site?.video ? "观看" : "查看")}
-                {title && <small>{name}</small>}
-              </span>
-              <span aria-hidden="true">↗</span>
-            </a>
-          )
-        })}
-      </div>
-    </section>
+    <svg class="play" width="17" height="17" viewBox="0 0 20 20" aria-hidden="true">
+      <circle cx="10" cy="10" r="9" fill="currentColor" />
+      <path fill="var(--light)" d="M8 5.8v8.4l6-4.2z" />
+    </svg>
+  )
+}
+
+export function WatchLinks({ works, icons = false }: { works?: Works; icons?: boolean }) {
+  if (!works?.length) return null
+  return (
+    <span class={icons ? "watch-links icons" : "watch-links"}>
+      {works.map(({ url, title }) => {
+        const site = platform(url)
+        const name = site?.name ?? new URL(url).hostname
+        const label =
+          (site?.video ? "在" + name + "观看" : "前往" + name) + (title ? " · " + title : "")
+        return (
+          <a
+            href={url}
+            data-platform={name}
+            title={label}
+            aria-label={label}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Logo url={url} />
+            {!icons && <span>{name === "哔哩哔哩" ? "B站" : name}</span>}
+          </a>
+        )
+      })}
+    </span>
+  )
+}
+
+const watchLabel = (works: Works) =>
+  works.every((w) => platform(w.url)?.video) ? "视频版" : "其他平台"
+export const Watch: QuartzComponent = ({ fileData }) => {
+  const works = fileData.works
+  if (!works?.length || !fileData.slug?.startsWith("posts/")) return null
+  return (
+    <div class="watch">
+      <strong>
+        <Play />
+        {watchLabel(works)}
+      </strong>
+      <WatchLinks works={works} />
+    </div>
+  )
+}
+
+export const WatchMenu: QuartzComponent = ({ fileData }) => {
+  const works = fileData.works
+  if (!works?.length || !fileData.slug?.startsWith("posts/")) return null
+  const label = (
+    <>
+      <Play />
+      {watchLabel(works)}
+    </>
+  )
+  if (works.length === 1)
+    return (
+      <a class="watch-menu" href={works[0].url} target="_blank" rel="noopener noreferrer">
+        {label}
+      </a>
+    )
+  return (
+    <details class="watch-menu">
+      <summary>
+        {label}
+        <span aria-hidden="true">⌄</span>
+      </summary>
+      <WatchLinks works={works} />
+    </details>
   )
 }
