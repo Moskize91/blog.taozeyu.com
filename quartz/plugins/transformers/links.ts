@@ -57,7 +57,11 @@ export const CrawlLinks: QuartzTransformerPlugin<Partial<Options>> = (userOpts) 
               ) {
                 let dest = node.properties.href as RelativeURL
                 const classes = (node.properties.className ?? []) as string[]
-                const isExternal = isAbsoluteUrl(dest, { httpOnly: false })
+                const base = "https://" + ctx.cfg.configuration.baseUrl
+                const isExternal =
+                  /^https?:\/\//i.test(dest) &&
+                  URL.canParse(dest) &&
+                  new URL(dest).hostname !== new URL(base).hostname
                 classes.push(isExternal ? "external" : "internal")
 
                 if (isExternal && opts.externalLinkIcon) {
@@ -96,6 +100,7 @@ export const CrawlLinks: QuartzTransformerPlugin<Partial<Options>> = (userOpts) 
 
                 if (isExternal && opts.openLinksInNewTab) {
                   node.properties.target = "_blank"
+                  node.properties.rel = ["noopener"]
                 }
 
                 // don't process external links or intra-document anchors

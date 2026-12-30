@@ -27,6 +27,7 @@ try {
     const { generateSocial } = await import("./social.mjs")
     await generateSocial()
     await import("./verify-seo.mjs")
+    await import("./verify-reading.mjs")
   }
 } finally {
   rmSync(directory, { recursive: true, force: true })

@@ -1,3 +1,4 @@
+import { Reading } from "./quartz/plugins/transformers/reading"
 import profile from "./profile.json"
 import { Works } from "./quartz/plugins/transformers/works"
 import { sand, sandDark, tomato, tomatoDark } from "@radix-ui/colors"
@@ -71,7 +72,8 @@ const config: QuartzConfig = {
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }),
       Plugin.GitHubFlavoredMarkdown(),
       Plugin.TableOfContents(),
-      Plugin.CrawlLinks({ markdownLinkResolution: "shortest" }),
+      Plugin.CrawlLinks({ markdownLinkResolution: "shortest", openLinksInNewTab: true }),
+      Reading(),
       Plugin.Description(),
       Plugin.Latex({ renderEngine: "katex" }),
     ],
