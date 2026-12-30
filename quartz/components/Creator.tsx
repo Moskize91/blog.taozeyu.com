@@ -39,28 +39,27 @@ function Logo({ url }: { url: string }) {
 }
 
 export const Profile: QuartzComponent = ({ fileData }) => {
-  const home = fileData.slug === "index"
   const base = pathToRoot(fileData.slug!)
   return (
-    <section class={home ? "creator full" : "creator compact"}>
-      <a class="identity" href={base}>
-        {profile.avatar ? (
-          <img alt="" src={base + "/" + profile.avatar} />
-        ) : (
-          <span class="initial" aria-hidden="true">
-            C
-          </span>
-        )}
-        {home ? <h1>{profile.name}</h1> : <strong>{profile.name}</strong>}
-      </a>
-      {home && profile.bio && <p>{profile.bio}</p>}
+    <section class="creator">
+      <div class="identity">
+        <img alt="" src={base + "/" + profile.avatar} width="94" height="94" />
+        <div>
+          <h1>{profile.name}</h1>
+          <div class="byline">
+            {profile.role}
+            <span>{profile.location}</span>
+          </div>
+        </div>
+      </div>
+      <p>{profile.bio}</p>
       <nav class="socials" aria-label="社交平台">
         {profile.socials.map((url) => {
           const name = platform(url)?.name ?? new URL(url).hostname
           return (
             <a href={url} aria-label={name} title={name} target="_blank" rel="noopener noreferrer">
               <Logo url={url} />
-              {home && <span>{name}</span>}
+              <span>{name}</span>
             </a>
           )
         })}

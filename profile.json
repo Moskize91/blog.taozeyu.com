@@ -1,12 +1,14 @@
 {
   "name": "Cookcoco",
   "avatar": "static/cookcoco.webp",
-  "bio": "OOMOL 创始人/CTO\n开源AI工具作者\npdf-craft：6.3k⭐作者\n不定期写：开源/AI/创业/踩坑\n浙江杭州\n互联网从业者",
+  "bio": "我是开源 AI 工具作者，开发了 pdf-craft。在这里，我会分享开源、AI 和创业路上踩过的坑，偶尔也聊聊历史和科学。",
   "socials": [
     "https://github.com/moskize91/",
     "https://x.com/moskize91",
     "https://space.bilibili.com/3494355293702866",
     "https://www.xiaohongshu.com/user/profile/678aff9c000000000a03d0d5",
     "https://www.douyin.com/user/MS4wLjABAAAAGTJHewqfPEdm7J5M3h4wuYSbvK2djr3zOhv_XgrpjGVugh5g9SlVAFOozvi-e5jm"
-  ]
+  ],
+  "role": "OOMOL 创始人 / CTO",
+  "location": "浙江杭州"
 }

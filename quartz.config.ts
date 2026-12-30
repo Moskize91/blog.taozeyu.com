@@ -1,6 +1,6 @@
 import profile from "./profile.json"
 import { Works } from "./quartz/plugins/transformers/works"
-import { mauve, mauveDark, plum, plumDark } from "@radix-ui/colors"
+import { sand, sandDark, tomato, tomatoDark } from "@radix-ui/colors"
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
 
@@ -30,25 +30,25 @@ const config: QuartzConfig = {
       },
       colors: {
         lightMode: {
-          light: mauve.mauve1,
-          lightgray: mauve.mauve6,
-          gray: mauve.mauve8,
-          darkgray: mauve.mauve11,
-          dark: mauve.mauve12,
-          secondary: plum.plum11,
-          tertiary: plum.plum10,
-          highlight: plum.plum3,
+          light: sand.sand1,
+          lightgray: sand.sand6,
+          gray: sand.sand8,
+          darkgray: sand.sand11,
+          dark: sand.sand12,
+          secondary: tomato.tomato11,
+          tertiary: tomato.tomato10,
+          highlight: tomato.tomato3,
           textHighlight: "#fff23688",
         },
         darkMode: {
-          light: mauveDark.mauve1,
-          lightgray: mauveDark.mauve6,
-          gray: mauveDark.mauve8,
-          darkgray: mauveDark.mauve11,
-          dark: mauveDark.mauve12,
-          secondary: plumDark.plum11,
-          tertiary: plumDark.plum10,
-          highlight: plumDark.plum3,
+          light: sandDark.sand1,
+          lightgray: sandDark.sand6,
+          gray: sandDark.sand8,
+          darkgray: sandDark.sand11,
+          dark: sandDark.sand12,
+          secondary: tomatoDark.tomato11,
+          tertiary: tomatoDark.tomato10,
+          highlight: tomatoDark.tomato3,
           textHighlight: "#b3aa0288",
         },
       },

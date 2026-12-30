@@ -3,6 +3,7 @@ import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 import {
   BlogIndex,
+  SiteFooter,
   BlogNavigation,
   SeriesNavigation,
   SeriesSidebar,
@@ -10,24 +11,10 @@ import {
 
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
-  header: [],
+  header: [BlogNavigation, Component.Search(), Component.Darkmode()],
   afterBody: [RelatedWorks, BlogIndex, SeriesNavigation],
-  footer: Component.Footer({ links: {} }),
+  footer: SiteFooter,
 }
-
-const left = [
-  Component.ConditionalRender({
-    component: Profile,
-    condition: ({ fileData }) => fileData.slug !== "index",
-  }),
-  BlogNavigation,
-  Component.Flex({
-    components: [
-      { Component: Component.Search(), grow: true },
-      { Component: Component.Darkmode() },
-    ],
-  }),
-]
 
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
@@ -45,12 +32,12 @@ export const defaultContentPageLayout: PageLayout = {
         Boolean(fileData.slug?.startsWith("posts/") && fileData.slug !== "posts/index"),
     }),
   ],
-  left,
+  left: [],
   right: [Component.DesktopOnly(Component.TableOfContents()), SeriesSidebar, Component.Backlinks()],
 }
 
 export const defaultListPageLayout: PageLayout = {
   beforeBody: [Component.ArticleTitle()],
-  left,
+  left: [],
   right: [],
 }
