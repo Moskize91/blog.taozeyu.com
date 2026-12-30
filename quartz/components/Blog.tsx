@@ -1,4 +1,7 @@
-import { FullSlug, resolveRelative, simplifySlug } from "../util/path"
+import profile from "../../profile.json"
+// @ts-ignore bundled by Quartz
+import topbar from "./scripts/topbar.inline"
+import { pathToRoot, FullSlug, resolveRelative, simplifySlug } from "../util/path"
 import { QuartzPluginData } from "../plugins/vfile"
 import { byDateAndAlphabetical, PageList } from "./PageList"
 import { QuartzComponent } from "./types"
@@ -6,19 +9,50 @@ import { QuartzComponent } from "./types"
 const isEntry = (page: QuartzPluginData, folder: string) =>
   Boolean(page.slug?.startsWith(folder + "/") && page.slug !== folder + "/index")
 
-export const BlogNavigation: QuartzComponent = ({ fileData }) => (
-  <nav class="blog-nav" aria-label="网站导航">
-    {(
-      [
-        ["posts/index", "文章"],
-        ["series/index", "系列"],
-      ] as const
-    ).map(([slug, title]) => (
-      <a class="internal" href={resolveRelative(fileData.slug!, slug as FullSlug)}>
-        {title}
+export const BlogNavigation: QuartzComponent = ({ fileData }) => {
+  const current = fileData.slug!
+  const base = pathToRoot(current)
+  return (
+    <>
+      <a class="brand" href={base}>
+        <img width="36" height="36" src={base + "/" + profile.avatar} alt="" />
+        {profile.name}
       </a>
-    ))}
-  </nav>
+      <nav class="site-links" aria-label="网站导航">
+        {(
+          [
+            ["index", "首页"],
+            ["posts/index", "文章"],
+            ["series/index", "系列"],
+          ] as const
+        ).map(([slug, label]) => {
+          const active =
+            slug === "index" ? current === "index" : current.startsWith(slug.split("/")[0] + "/")
+          return (
+            <a
+              href={resolveRelative(current, slug as FullSlug)}
+              aria-current={active ? "page" : undefined}
+            >
+              {label}
+            </a>
+          )
+        })}
+      </nav>
+    </>
+  )
+}
+BlogNavigation.afterDOMLoaded = topbar
+
+export const SiteFooter: QuartzComponent = ({ fileData }) => (
+  <footer class="site-footer">
+    <span>
+      © {new Date().getFullYear()} {profile.name}
+    </span>
+    <a href={pathToRoot(fileData.slug!) + "/index.xml"} target="_blank" rel="noopener">
+      RSS
+    </a>
+    <a href="https://github.com/Moskize91/blog.taozeyu.com">网站源码 ↗</a>
+  </footer>
 )
 
 function readingLists(files: QuartzPluginData[]) {
@@ -44,42 +78,49 @@ export const BlogIndex: QuartzComponent = (props) => {
   const posts = home || fileData.slug === "posts/index"
   const series = home || fileData.slug === "series/index"
   if (!posts && !series) return null
-  const lists = readingLists(allFiles)
+  const lists = readingLists(allFiles).slice(0, home ? 4 : undefined)
+  const articles = allFiles.filter((page) => isEntry(page, "posts"))
+  const heading = (title: string, folder: string, label: string) =>
+    home && (
+      <div class="section-heading">
+        <h2>{title}</h2>
+        <a href={resolveRelative(fileData.slug!, (folder + "/index") as FullSlug)}>全部{label} →</a>
+      </div>
+    )
   return (
     <div class="blog-index">
-      {posts && (
+      {series && (!home || lists.length > 0) && (
         <section>
-          {home && <h2>最新文章</h2>}
-          {allFiles.some((page) => isEntry(page, "posts")) ? (
+          {heading("系列", "series", "系列")}
+          <div class="series-grid">
+            {lists.length ? (
+              lists.map(({ series, members }) => (
+                <a class="series-card" href={resolveRelative(fileData.slug!, series.slug!)}>
+                  <strong>{series.frontmatter?.title}</strong>
+                  <span>{series.frontmatter?.description ?? series.description}</span>
+                  <small>
+                    {members.length} 篇文章 <span aria-hidden="true">→</span>
+                  </small>
+                </a>
+              ))
+            ) : (
+              <p>暂无系列。</p>
+            )}
+          </div>
+        </section>
+      )}
+      {posts && (!home || articles.length > 0) && (
+        <section>
+          {heading("最新文章", "posts", "文章")}
+          {articles.length ? (
             <PageList
               {...props}
-              allFiles={allFiles.filter((page) => isEntry(page, "posts"))}
+              allFiles={articles}
               sort={byDateAndAlphabetical(cfg)}
               limit={home ? 8 : undefined}
             />
           ) : (
             <p>暂无文章。</p>
-          )}
-          {home && (
-            <a class="internal" href={resolveRelative(fileData.slug!, "posts/index" as FullSlug)}>
-              全部文章 →
-            </a>
-          )}
-        </section>
-      )}
-      {series && (
-        <section>
-          {home && <h2>系列</h2>}
-          {lists.length ? (
-            lists.map(({ series, members }) => (
-              <a class="series-card internal" href={resolveRelative(fileData.slug!, series.slug!)}>
-                <strong>{series.frontmatter?.title}</strong>
-                <span>{series.frontmatter?.description ?? series.description}</span>
-                <small>{members.length} 篇文章　→</small>
-              </a>
-            ))
-          ) : (
-            <p>暂无系列。</p>
           )}
         </section>
       )}
@@ -89,6 +130,7 @@ export const BlogIndex: QuartzComponent = (props) => {
 
 export const SeriesSidebar: QuartzComponent = ({ allFiles, fileData }) => {
   const current = fileData.slug!
+  if (!isEntry(fileData, "posts")) return null
   return (
     <>
       {readingLists(allFiles).map(({ series, members }) => {
