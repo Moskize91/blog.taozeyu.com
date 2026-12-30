@@ -27,7 +27,7 @@ export const defaultContentPageLayout: PageLayout = {
       condition: ({ fileData }) => fileData.slug !== "index",
     }),
     Component.ConditionalRender({
-      component: Component.ContentMeta({ showReadingTime: false }),
+      component: Component.ContentMeta({ showReadingTime: true, showComma: false }),
       condition: ({ fileData }) =>
         Boolean(fileData.slug?.startsWith("posts/") && fileData.slug !== "posts/index"),
     }),

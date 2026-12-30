@@ -35,9 +35,11 @@ export default ((opts?: Partial<ContentMetaOptions>) => {
 
       // Display reading time if enabled
       if (options.showReadingTime) {
-        const { minutes, words: _words } = readingTime(text)
+        const { minutes } = readingTime(text, {
+          wordsPerMinute: cfg.locale === "zh-CN" ? 400 : 200,
+        })
         const displayedTime = i18n(cfg.locale).components.contentMeta.readingTime({
-          minutes: Math.ceil(minutes),
+          minutes: Math.max(1, Math.ceil(minutes)),
         })
         segments.push(<span>{displayedTime}</span>)
       }
