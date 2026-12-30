@@ -1,3 +1,4 @@
+import { Profile, RelatedWorks } from "./quartz/components/Creator"
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
 import {
@@ -10,12 +11,15 @@ import {
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
   header: [],
-  afterBody: [BlogIndex, SeriesNavigation],
+  afterBody: [RelatedWorks, BlogIndex, SeriesNavigation],
   footer: Component.Footer({ links: {} }),
 }
 
 const left = [
-  Component.PageTitle(),
+  Component.ConditionalRender({
+    component: Profile,
+    condition: ({ fileData }) => fileData.slug !== "index",
+  }),
   BlogNavigation,
   Component.Flex({
     components: [
@@ -27,7 +31,14 @@ const left = [
 
 export const defaultContentPageLayout: PageLayout = {
   beforeBody: [
-    Component.ArticleTitle(),
+    Component.ConditionalRender({
+      component: Profile,
+      condition: ({ fileData }) => fileData.slug === "index",
+    }),
+    Component.ConditionalRender({
+      component: Component.ArticleTitle(),
+      condition: ({ fileData }) => fileData.slug !== "index",
+    }),
     Component.ConditionalRender({
       component: Component.ContentMeta({ showReadingTime: false }),
       condition: ({ fileData }) =>
