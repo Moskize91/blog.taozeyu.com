@@ -220,7 +220,7 @@ body[data-slug^="posts/"]:not([data-slug="posts/index"]) #quartz-body {
     blockquote:not(.callout, .transclude) {
       margin: 1.65em 0;
       padding-inline-start: 1em;
-      border-inline-start: 2px solid color-mix(in srgb, var(--accent) 45%, var(--lightgray));
+      border-inline-start: 2px solid color-mix(in srgb, var(--accent) 10%, var(--lightgray));
       font:
         400 1.0625rem/1.85 "Kaiti SC",
         "STKaiti",
