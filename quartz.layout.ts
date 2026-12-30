@@ -1,6 +1,11 @@
 import { PageLayout, SharedLayout } from "./quartz/cfg"
 import * as Component from "./quartz/components"
-import { BlogIndex, BlogNavigation, SeriesNavigation } from "./quartz/components/Blog"
+import {
+  BlogIndex,
+  BlogNavigation,
+  SeriesNavigation,
+  SeriesSidebar,
+} from "./quartz/components/Blog"
 
 export const sharedPageComponents: SharedLayout = {
   head: Component.Head(),
@@ -28,10 +33,9 @@ export const defaultContentPageLayout: PageLayout = {
       condition: ({ fileData }) =>
         Boolean(fileData.slug?.startsWith("posts/") && fileData.slug !== "posts/index"),
     }),
-    Component.TagList(),
   ],
   left,
-  right: [Component.DesktopOnly(Component.TableOfContents()), Component.Backlinks()],
+  right: [Component.DesktopOnly(Component.TableOfContents()), SeriesSidebar, Component.Backlinks()],
 }
 
 export const defaultListPageLayout: PageLayout = {

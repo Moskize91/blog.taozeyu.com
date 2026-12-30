@@ -9,7 +9,7 @@ try {
   for (const [path, title] of [
     ["index.md", "Tao Zeyu"],
     ["posts/index.md", "文章"],
-    ["series/index.md", "专题"],
+    ["series/index.md", "系列"],
   ]) {
     const target = join(directory, path)
     mkdirSync(join(target, ".."), { recursive: true })
