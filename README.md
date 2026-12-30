@@ -1,4 +1,4 @@
-# Tao Zeyu's blog
+# Cookcoco's blog
 
 Personal blog for [blog.taozeyu.com](https://blog.taozeyu.com), built with [Quartz v4.5.2](https://github.com/jackyzha0/quartz/tree/d25a6eabf96751ffca56f8a8139272def7a65041).
 

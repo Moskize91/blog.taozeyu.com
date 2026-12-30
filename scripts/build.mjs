@@ -1,3 +1,4 @@
+import profile from "../profile.json" with { type: "json" }
 import { cpSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs"
 import { spawnSync } from "node:child_process"
 import { tmpdir } from "node:os"
@@ -7,7 +8,7 @@ const directory = mkdtempSync(join(tmpdir(), "taozeyu-blog-"))
 try {
   cpSync(process.env.BLOG_CONTENT_DIR ?? "content", directory, { recursive: true })
   for (const [path, title] of [
-    ["index.md", "Tao Zeyu"],
+    ["index.md", profile.name],
     ["posts/index.md", "文章"],
     ["series/index.md", "系列"],
   ]) {

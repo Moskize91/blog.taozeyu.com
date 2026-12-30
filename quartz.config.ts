@@ -1,3 +1,5 @@
+import profile from "./profile.json"
+import { Works } from "./quartz/plugins/transformers/works"
 import { mauve, mauveDark, plum, plumDark } from "@radix-ui/colors"
 import { QuartzConfig } from "./quartz/cfg"
 import * as Plugin from "./quartz/plugins"
@@ -9,7 +11,7 @@ import * as Plugin from "./quartz/plugins"
  */
 const config: QuartzConfig = {
   configuration: {
-    pageTitle: "Tao Zeyu",
+    pageTitle: profile.name,
     pageTitleSuffix: "",
     enableSPA: true,
     enablePopovers: true,
@@ -65,6 +67,7 @@ const config: QuartzConfig = {
         },
         keepBackground: false,
       }),
+      Works(),
       Plugin.ObsidianFlavoredMarkdown({ enableInHtmlEmbed: false }),
       Plugin.GitHubFlavoredMarkdown(),
       Plugin.TableOfContents(),
