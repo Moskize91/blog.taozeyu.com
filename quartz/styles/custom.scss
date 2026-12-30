@@ -42,3 +42,48 @@
   padding-top: 16px;
   border-top: 1px solid var(--lightgray);
 }
+
+.blog-index a.series-card {
+  display: grid;
+  gap: 8px;
+  margin-block: 16px;
+  border: 1px solid var(--lightgray);
+  padding: 20px;
+  border-radius: 12px;
+  background: transparent;
+  font-weight: normal;
+  &:hover {
+    background: var(--highlight);
+  }
+  strong {
+    font-size: 1.15rem;
+  }
+  span {
+    color: var(--darkgray);
+    line-height: 1.65;
+  }
+}
+.reading-list {
+  overflow-y: auto;
+  max-height: 45vh;
+  font-size: 0.91rem;
+  ol {
+    padding-left: 1.5rem;
+  }
+  li {
+    margin-block: 0.65rem;
+  }
+  li a:not([aria-current]) {
+    color: var(--darkgray);
+    font-weight: normal;
+  }
+}
+.series-navigation small {
+  font-size: 0.85rem;
+  color: var(--gray);
+}
+body[data-slug^="series/"] article.prose p > a.internal {
+  display: block;
+  margin: 0.65em 0;
+  width: fit-content;
+}
