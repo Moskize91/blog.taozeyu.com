@@ -23,6 +23,11 @@ try {
   )
   if (result.error) throw result.error
   process.exitCode = result.status ?? 1
+  if (result.status === 0) {
+    const { generateSocial } = await import("./social.mjs")
+    await generateSocial()
+    await import("./verify-seo.mjs")
+  }
 } finally {
   rmSync(directory, { recursive: true, force: true })
 }
