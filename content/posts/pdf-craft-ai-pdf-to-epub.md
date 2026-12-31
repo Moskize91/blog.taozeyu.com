@@ -25,7 +25,7 @@ type: article
 
 如果你手上只有一本破破烂烂的 PDF 格式的扫描件，那就让 pdf-craft 把它转化为 EPUB 并在 Kindle 之类的载体上阅读。如果这是本外语书，就让 pdf-craft 直接翻译。
 
-听着，我不做 OCR。所以去年 DeepSeek OCR 发布后，我欣喜若狂，将底层 OCR 迁移到了 DeepSeek OCR。然后您猜怎么着？pdf-craft 转化的 EPUB 书籍错别字更少，排版更精准，阅读体验更好了。若让我介绍 pdf-craft 和 AI 的关系，我常将 pdf-craft 比作船，而 AI 是水——水在涨船高。
+听着，我不做 OCR。所以去年 DeepSeek OCR 发布后，我欣喜若狂，将底层 OCR 迁移到了 DeepSeek OCR。然后您猜怎么着？pdf-craft 转化的 EPUB 书籍错别字更少，排版更精准，阅读体验更好了。若让我介绍 pdf-craft 和 AI 的关系，我常将 pdf-craft 比作船，而 AI 是水——水涨船高。
 
 OpenAI 发布 Astra 之时，有人在社交媒体上一个介绍 pdf-craft 的视频下留言：“我有了 Astra，为何需要 pdf-craft？”。
 
